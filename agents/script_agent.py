@@ -120,4 +120,10 @@ Return ONLY the script text, nothing else."""
     if len(script.split()) > 100:
         script = trim_to_sentences(script, 100, keep_last_sentence=True)
 
+    try:
+        from agents.retention_script import polish_script
+        script = polish_script("english", script, topic or research_data[:80], research_data, safe_invoke)
+    except Exception as e:
+        print(f"Retention polish skipped: {e}")
+
     return script
