@@ -89,4 +89,10 @@ Sirf script text return karein, Devanagari mein, aur kuch nahi."""
     if len(words) > 105:
         script = " ".join(words[:105])
 
+    try:
+        from agents.retention_script import polish_script
+        script = polish_script("cricket", script, standout_player or match_summary[:80], match_summary, safe_invoke)
+    except Exception as e:
+        print(f"Retention polish skipped: {e}")
+
     return script

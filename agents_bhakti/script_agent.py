@@ -76,4 +76,10 @@ follow karein.
     final_word_count = len(script.split())
     print(f"Final Bhakti script: {final_word_count} words")
 
+    try:
+        from agents.retention_script import polish_script
+        script = polish_script("bhakti", script, topic or research_data[:80], research_data, safe_invoke)
+    except Exception as e:
+        print(f"Retention polish skipped: {e}")
+
     return script
